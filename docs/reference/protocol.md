@@ -12,7 +12,7 @@ description: 呼波特 Skill 如何驱动 @whobot/cli：目录结构、预检、
 ```text
 whobot-phonecall-skill/
 ├── SKILL.md          # 入口：身份、说话方式、路由表、规则、动作表
-├── release.json      # skillVersion 2.2.0、protocol 2、CLI 包名与渠道、协议链接
+├── release.json      # skillVersion 2.2.3、protocol 2、CLI 包名与渠道、协议链接
 └── references/       # 按需读取的旅程说明
     ├── protocol.md       协议执行与示例
     ├── setup.md          安装、自检与排障
@@ -34,7 +34,7 @@ Skill 只含纯文本，不含脚本、二进制或密钥。所有业务动作�
 第一次用到 CLI 时运行：
 
 ```bash
-whobot status --skill 2.2.0
+whobot status --skill 2.2.3
 ```
 
 - 命令不存在或协议不是 2：按 setup 安装 / 更新（`npx --yes @whobot/cli@latest install`）。
@@ -62,7 +62,7 @@ whobot status --skill 2.2.0
 示例（`ask`，节选自契约样例，值为占位）：
 
 ```json
-{"action":"ask","ask":{"fields":[{"name":"pricingMode","label":"计费方式","options":[{"value":"effect","label":"按效果付费"},{"value":"seat","label":"按坐席付费"}],"default":"effect"},{"name":"brandName","label":"品牌名"}]},"command":["whobot","agents","hire","op_placeholder","--pricing","{pricingMode}","--brand","{brandName}"]}
+{"action":"ask","ask":{"fields":[{"name":"corp","label":"选择要切换到的企业","options":[{"value":"9","label":"某某口腔（当前）"},{"value":"12","label":"某某医疗器械"}]}]},"command":["whobot","enterprise","switch","{corp}"]}
 ```
 
 ## 执行纪律
@@ -70,7 +70,7 @@ whobot status --skill 2.2.0
 - `command` 是 argv 数组，逐参数执行；只替换与字段同名的 `{name}` 占位符，用户答案保持为一个参数。只有 shell 字符串接口时，用宿主语言的 shell 转义逐项编码。
 - `--confirm`、`--yes`、`--accept-terms`、`--pricing`、`--brand` 只能来自 `next.command`，不得自行拼接。
 - 每条命令单独运行：不加管道、重定向、`head`、循环，不用 jq/python 解析，不 `sleep`。
-- 同一条命令失败两次就停，生成排障报告（`whobot support`）。
+- 同一条命令失败两次就停，不换参数重试；是否提交问题按 Skill 的“出问题怎么办”。
 - `data.state=unknown` 时不重拨、不重传、不重建，只运行系统给出的查询。
 
 ## 入口命令一览
@@ -78,7 +78,8 @@ whobot status --skill 2.2.0
 | 旅程 | 入口 |
 |---|---|
 | 状态 / 自检 / 排障 | `whobot status`、`whobot doctor`、`whobot support`、`whobot update`、`whobot version` |
-| 账号 | `whobot login --phone <手机号>`、`whobot logout`、`whobot reset`、`whobot balance` |
+| 反馈问题 | `whobot support report …`、`whobot support list`、`whobot support show <编号>`、`whobot support confirm <编号>`、`whobot support reply <编号> --message …` |
+| 账号 | `whobot login --phone <手机号>`、`whobot login --space personal`、`whobot logout`、`whobot reset`、`whobot balance`、`whobot enterprise list`、`whobot enterprise switch [企业编号]` |
 | 员工 | `whobot agents list --benchmark --need <原话>`、`whobot agents list --mine`、`whobot agents show <agent>` |
 | 通话 | `whobot call start <agent> --via web|phone`、`whobot call show`、`whobot call wait`、`whobot call cancel` |
 | 个人助理 | `whobot assistant list`、`whobot assistant show <助理名>`、`whobot <助理名> <工具名> --参数名 值`、`whobot <助理名> <工具名> --help` |

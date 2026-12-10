@@ -12,7 +12,7 @@
 
 <!-- contract:login-required#next -->
 ```json
-{"action":"login","confirm":{"title":"登录呼波特","items":[{"label":"隐私协议","value":"https://legal.example/privacy"},{"label":"用户协议","value":"https://legal.example/terms"}],"notes":["继续登录即表示同意以上协议","新注册用户企业赠送 1000 万呼波特 token，用于使用呼波特 AI 电话数字员工时的消耗，例如：生成您自己的数字员工；对您自己的数字员工进行调优优化、试打","试打体验呼波特标杆数字员工不收费，网页体验和电话体验都不收费","您自己的数字员工在培训期间不收意向费、坐席费；在呼波特管理平台正式上岗后，按生成该员工时选择的计费方式收费：选按效果付费的，按每个意向收费（部分员工另按每次加微收费）；选按坐席付费的，按每个坐席每月收坐席费；具体单价以生成员工时确认的计费方式为准","正式上岗后，两种计费方式都另收通话的算力费（0.07 元/接通分钟）和电话费（0.12–0.15 元/分钟，使用自备线路的不收电话费）"]},"ask":{"fields":[{"name":"phone","label":"手机号"}]},"command":["whobot","login","--phone","{phone}","--accept-terms"],"resume":["whobot","agents","list","--mine"]}
+{"action":"login","confirm":{"title":"登录呼波特","items":[{"label":"隐私协议","value":"https://legal.example/privacy"},{"label":"用户协议","value":"https://legal.example/terms"}],"notes":["继续登录即表示同意以上协议","新注册用户企业赠送 1000 万呼波特 token，用于使用呼波特 AI 电话数字员工时的消耗，例如：生成您自己的数字员工；对您自己的数字员工进行调优优化、试打","试打体验呼波特标杆数字员工不收费，网页体验和电话体验都不收费","您自己的数字员工在培训期间不收意向费、坐席费；在呼波特管理平台正式上岗后，按该员工的计费方式收费：按效果付费的，按每个意向收费（部分员工另按每次加微收费）；按坐席付费的，按每个坐席每月收坐席费；具体单价以呼波特管理平台显示的为准","正式上岗后，两种计费方式都另收通话的算力费（0.07 元/接通分钟）和电话费（0.12–0.15 元/分钟，使用自备线路的不收电话费）"]},"ask":{"fields":[{"name":"phone","label":"手机号"}]},"command":["whobot","login","--phone","{phone}","--accept-terms"],"resume":["whobot","agents","list","--mine"]}
 ```
 
 <!-- contract:login-resume#next -->
@@ -31,9 +31,9 @@
 
 `ask` 带选项时，一条消息列出全部字段：选项照 `label` 展示，替换时只用对应 `value`；有 `default` 的字段作推荐预填，用户没改就用它。
 
-<!-- contract:agents-hire-ask#next -->
+<!-- contract:enterprise-switch-ask#next -->
 ```json
-{"action":"ask","ask":{"fields":[{"name":"pricingMode","label":"计费方式","options":[{"value":"effect","label":"按效果付费 ¥6/意向"},{"value":"seat","label":"按坐席付费 ¥750/坐席/月"}],"default":"effect"},{"name":"brandName","label":"品牌名","default":"小猫猫"},{"name":"agentPosition","label":"数字员工名","default":"小猫 · 会员健康关怀","optional":true}]},"command":["whobot","agents","hire","op_hire_placeholder","--pricing","{pricingMode}","--brand","{brandName}","--position","{agentPosition}"]}
+{"action":"ask","ask":{"fields":[{"name":"corp","label":"选择要切换到的企业","options":[{"value":"9","label":"某某口腔（当前）"},{"value":"12","label":"某某医疗器械"}]}]},"command":["whobot","enterprise","switch","{corp}"]}
 ```
 
 ## 等待与交还

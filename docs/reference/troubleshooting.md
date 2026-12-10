@@ -10,7 +10,7 @@ description: 呼波特 Skill 与 @whobot/cli 的安装检查、更新、自检�
 对 Agent 说“帮我看看为什么用不了”，Skill 会运行 `whobot doctor`。你也可以自己在终端运行：
 
 ```bash
-whobot status --skill 2.2.0
+whobot status --skill 2.2.3
 whobot doctor --pretty
 ```
 
@@ -39,7 +39,9 @@ whobot doctor --pretty
 
 ## 联系客服
 
-说“我要反馈问题”，Skill 会运行 `whobot support`，把报告放进代码块交给你，并在有客服二维码时一起展示。把这份报告直接发给客服即可。
+说“我要反馈问题”，Skill 会运行 `whobot support report` 把问题反馈给呼波特、创建工单，并告诉你工单编号；这次对话里还没给过客服二维码时会一起给出，想直接和客服沟通可以扫码添加；最近失败的请求号、账号和版本由系统自动带上。之后说“我反馈的问题怎么样了”，可以查看进度和回复；问题解决后由你确认，还有问题可以接着回复。同一件事连续出现系统故障时，Skill 会先给出客服二维码，再问你要不要创建工单。
+
+提交没成功时，Skill 会说明没记上并展示客服二维码；你想自己找客服时，Skill 会运行 `whobot support`，把排障报告放进代码块交给你，并在有客服二维码时一起展示。把这份报告直接发给客服即可。
 
 也可以发邮件到官方 Agent 邮箱 agentmail@whobot.com 联系我们，Agent 和人都可以发。邮件里不要带验证码、Token、完整手机号和客户资料。
 

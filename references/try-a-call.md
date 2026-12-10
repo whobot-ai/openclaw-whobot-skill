@@ -81,7 +81,7 @@ whobot call result <callRef>
 
 ## 失败与排障
 
-查不到地点、电话未接通或未拨出、号码当日次数用完、信息有误，都是正常结果：按 `userMessage`、`next.say` 或 `suggest` 引导用户换店名或区域、稍后再试或自己联系，不出排障报告、不推客服，连续多次也一样。只有连续的系统故障或用户主动要求时才运行 `whobot support`。
+查不到地点、电话未接通或未拨出、号码当日次数用完、信息有误，都是正常结果：按 `userMessage`、`next.say` 或 `suggest` 引导用户换店名或区域、稍后再试或自己联系，不提交问题、不推客服，连续多次也一样。只有连续的系统故障或用户主动要求时才按 [setup](setup.md) 的“反馈问题”提交。
 
 验证码错误按 `next.ask` 等待更正；验证码/验证引用过期时说明需重新获取，不能继续对旧引用填码。`RATE_LIMITED` 按系统文案和 `error.upstreamMessage` 说明具体限制，不自行估计何时解除，不反复重放旧确认。`AGENT_TRIAL_BUSY` 表示数字员工试打资源正在使用、本次未拨号；不能解释成用户有电话未挂断，也不运行 `call show` / `call cancel` 解除占用。`CALL_ALREADY_ACTIVE`、`CALL_NOT_ACTIVE` 的查询/控制语境是网页通话。
 
