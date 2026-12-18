@@ -12,7 +12,7 @@
 
 <!-- contract:login-required#next -->
 ```json
-{"action":"login","confirm":{"title":"登录呼波特","items":[{"label":"隐私协议","value":"https://legal.example/privacy"},{"label":"用户协议","value":"https://legal.example/terms"}],"notes":["继续登录即表示同意以上协议","新注册用户企业赠送 1000 万呼波特 token，用于使用呼波特 AI 电话数字员工时的消耗，例如：生成您自己的数字员工；对您自己的数字员工进行调优优化、试打","试打体验呼波特标杆数字员工不收费，网页体验和电话体验都不收费","您自己的数字员工在培训期间不收意向费、坐席费；在呼波特管理平台正式上岗后，按该员工的计费方式收费：按效果付费的，按每个意向收费（部分员工另按每次加微收费）；按坐席付费的，按每个坐席每月收坐席费；具体单价以呼波特管理平台显示的为准","正式上岗后，两种计费方式都另收通话的算力费（0.07 元/接通分钟）和电话费（0.12–0.15 元/分钟，使用自备线路的不收电话费）"]},"ask":{"fields":[{"name":"phone","label":"手机号"}]},"command":["whobot","login","--phone","{phone}","--accept-terms"],"resume":["whobot","agents","list","--mine"]}
+{"action":"login","confirm":{"title":"登录呼波特","items":[{"label":"隐私协议","value":"https://legal.example/privacy"},{"label":"用户协议","value":"https://legal.example/terms"}],"notes":["继续登录即表示同意以上协议","新注册用户企业赠送 1000 万呼波特 token，用于使用呼波特 AI 电话数字员工时的消耗，例如：生成您自己的数字员工；对您自己的数字员工进行调优优化、试打","试打体验呼波特标杆数字员工不收费，网页体验和电话体验都不收费","您自己的数字员工在培训期间不收意向费、坐席费；在呼波特管理平台正式上岗后，按该员工的计费方式收费：按效果付费的，按每个意向收费（部分员工另按每次加微收费）；按坐席付费的，按每个坐席每月收坐席费；按服务付费的，仅外呼收取 0.10 元/分钟的服务费，呼入不收此项；具体单价以呼波特管理平台显示的为准","正式上岗后，三种计费方式都另收通话的算力费（0.07 元/接通分钟）和电话费（0.12–0.15 元/分钟，使用自备线路的不收电话费）"]},"ask":{"fields":[{"name":"phone","label":"手机号"}]},"command":["whobot","login","--phone","{phone}","--accept-terms"],"resume":["whobot","agents","list","--mine"]}
 ```
 
 <!-- contract:login-resume#next -->

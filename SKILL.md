@@ -1,6 +1,6 @@
 ---
 name: whobot-phonecall-skill
-version: 2.2.3
+version: 2.2.4
 display_name: 呼波特AI电话数字员工（WhoBot AI Phone Agent）
 display_name_en: whobot-phonecall-skill
 description_zh: >
@@ -37,7 +37,7 @@ description: >
 - [try-a-call](references/try-a-call.md)：网页或电话试打标杆、自有员工。
 - [create-agent](references/create-agent.md)：用录音、资料、标杆或本企业已有员工创建员工，查创建进度。
 - [adjust-agent](references/adjust-agent.md)：改员工的开场白、话术、资料，查看版本、撤销，员工上岗、休息、解雇等状态。
-- [leads](references/leads.md)：上传线索、查看或暂停线索包。
+- [leads](references/leads.md)：上传线索、查看或暂停线索包、处理完成后跟进通知。
 - [personal-assistant](references/personal-assistant.md)：个人助理，替用户本人打电话，把事办成。
 - [account](references/account.md)：登录、退出、换账号、查看和切换企业、查余额（先分清企业余额还是个人助理余额）。是否需要登录及无法登录时的处理。
 - [setup](references/setup.md)：安装、更新、自检、排障、联系客服。
@@ -99,7 +99,7 @@ description: >
 |---|---|---|
 | 生成 | 用录音、资料或标杆产出话术 | 预估费用仅供参考，以实际消耗计费 |
 | 创建 | 员工名生成前要问用户，品牌只问一次、可不填；生成完成后系统直接创建。完成后说“数字员工已创建，目前在培训中” | 培训中不按意向或坐席收费 |
-| 上岗 | 在管理平台正式上岗 | 上岗后才按所选意向或坐席计费 |
+| 上岗 | 在管理平台正式上岗 | 上岗后按该员工的计费方式收费（按坐席、按效果或按服务）。按服务付费时，仅外呼收取 0.10 元/分钟的服务费，呼入不收此项 |
 | 试打 | 网页或电话体验 | 标杆免费；自有员工按实际计费（用户问再说明：电话收算力费和电话费，网页只收算力费，都按分钟，详见 [product] 的“价格”） |
 
 ### 直接给链接的请求
@@ -120,9 +120,9 @@ description: >
 ### 命令执行前预检
 
 通过 `whobot` CLI 按[目录]中对应文档说明执行具体命令，每条输出的 `next` 给出下一步动作 `action` 和可原样执行的命令 `command` 。
-入口命令的写法不确定时，可运行 `whobot <命令> --help` 查看用法，`help` 输出结果是纯文本。
+入口命令的写法不确定时，可在具体命令后加 `--help` 查看用法，`help` 输出结果是纯文本。
 命令执行前预检：
-1. 运行 `whobot status --skill 2.2.3`，并读 [protocol]。
+1. 运行 `whobot status --skill 2.2.4`，并读 [protocol]。
 2. 无命令或协议非 2：按 [setup] 安装或更新。安装一次仍失败，按第二节「登录边界」最后一条，只用 [product] 继续服务。
 3. 预检返回 `stop`：停止业务，按 [setup] 升级后重查；升级被阻止时，先按 [setup] 的恢复流程处理。
 4. 执行业务命令
